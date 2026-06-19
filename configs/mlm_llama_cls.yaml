@@ -1,0 +1,134 @@
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+
+defaults:
+  - _self_
+
+project:
+  output_dir: outputs
+  exp_name: ENIGMA-llama3-1B
+  seed: 2025
+
+model:
+  # Default Llama 1B model.
+  name_or_path: LLM-Research/Llama-3.2-1B-Instruct
+  # Optional Llama 3B model:
+  # name_or_path: LLM-Research/Llama-3.2-3B-Instruct
+  model_type: mmgrats_qwen_pmn_cls
+  template: mmgrats_pmn_cls
+  train_type: lora
+  lora_rank: 64
+  lora_alpha: 128
+  lora_dropout: 0.05
+  target_modules: all-linear
+
+data:
+  qa_train: data/train_r1234.jsonl
+  qa_val: data/validation_r1234.jsonl
+  qa_test: data/test_r1234.jsonl
+  test_jsonl: ${data.qa_test}
+  data_image_path: ${oc.env:ENIGMA_DATA_ROOT,data/ADNI_convert_seq}
+  data_tabular_path: ${data.data_image_path}/combine_clip_addSeg.xlsx
+  instruction_pattern: [json_out, R2, R3, R4]
+  instruction_path: data/instruction_task.json
+  apply_prepare_fn: determine_add
+
+train:
+  num_train_epochs: 6
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 16
+  gradient_accumulation_steps: 1
+  learning_rate: 3.0e-5
+  projector_lr_factor: 1
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  lr_scheduler_type: cosine_with_min_lr
+  lr_scheduler_kwargs: '{"min_lr": 1e-6}'
+  torch_dtype: float32
+  val_check_steps: 100
+  max_steps: null
+  dataset_shuffle: true
+  val_dataset_shuffle: false
+  img_tab_aug: true
+  save_strategy: steps
+  save_steps: 500
+  save_total_limit: 1
+  create_checkpoint_symlink: false
+  deepspeed: null
+
+mm:
+  base_model_type: llama
+  encoder_ckpt: ckpt/BGE_DPM_enc/checkpoint_best-eval.val.auc.ckpt
+  enc_output_fn: query
+  use_encoder_cls_token: false
+  enc_time_pos_enc: false
+  use_variables_name: USE_PRETRAINED_VARIABLES_NO_MRI
+  projector_fn: mlp
+  qformer_query_tokens: 32
+  task_type: cls
+  cls_num_layers: 2
+  cls_hidden_dim: 128
+  cls_num_classes: 3
+  lm_loss_weight: 1.0
+  cls_loss_weight: 0.5
+  compute_cls_loss_fn: focal
+  cls_time_gap_enc: true
+  pmn_use_text_memory: true
+
+stage:
+  steps_stage_1: 200
+  trainable_stage_1: ["projector/lora"]
+  steps_stage_2: null
+  trainable_stage_2: ["projector/lora/cls_head"]
+
+swift:
+  external_plugins:
+    - plugin/mmgrats_plugin_cls.py
+    - plugin/callback_cls.py
+    - plugin/stage_switch_plugin_cls.py
+    - plugin/projector_lr_plugin_cls.py
+  extra_args: []
+
+callback:
+  num_samples: 3
+  max_new_tokens: ${infer.max_new_tokens}
+  val_jsonl: ${data.qa_val}
+  eval_two_stage: false
+  monitor_metric: val_auc
+  best_ckpt_name: ckpt-best.val.auc
+
+infer:
+  adapters: ckpt/ENIGMA-llama3-1B/ckpt-best.val.auc
+  result_path: output/mlm_release_infer_result.jsonl
+  two_stage_cls: true
+  torch_dtype: float32
+  max_new_tokens: 768
+  max_batch_size: 16
+  temperature: null
+  top_p: null
+  top_k: null
+  repetition_penalty: null
+  stop_words: null
+
+test:
+  dataset_split: test
+  limit_test_batches: 1.0
+  compute_metrics: true
+  compute_nlg_metrics: true
+  metrics_output_path: output/mlm_release_test_metrics.csv
+  output_path: null
+  flatten_multiline: true
+
+env:
+  MM_EVAL_NUM_SAMPLES: ${callback.num_samples}
+  MM_EVAL_MAX_NEW_TOKENS: ${callback.max_new_tokens}
+  MM_EVAL_VAL_JSONL: ${callback.val_jsonl}
+
+wandb:
+  enable: false
+  name: ${project.exp_name}
+  project: ENIGMA
+  entity: ""
+  group: 

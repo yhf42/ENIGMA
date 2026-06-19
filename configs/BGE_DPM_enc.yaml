@@ -1,0 +1,105 @@
+defaults:
+  - _self_
+
+hydra:
+  run:
+    dir: results/${tracking_group}/${exp_name}_${now:%m%d_%H%M%S}
+
+exp_name: BGE-DPM-enc
+comment: BGE-DPM encoder config
+logdir:
+
+seed: 2025
+precision: bf16-mixed
+max_epochs: 100
+val_check_interval: 0.5
+check_val_every_n_epoch: 1
+limit_train_batches: 1.0
+limit_val_batches: 1.0
+limit_test_batches: 1.0
+enable_progress_bar: true
+monitor_metric: eval.val.auc
+checkpoint_filename: checkpoint_best-eval.val.auc
+save_last: false
+save_weights_only: true
+num_workers: 16
+batch_size: 16
+train: true
+test: true
+checkpoint: ""
+
+data_root: ${oc.env:ENIGMA_DATA_ROOT,data/ADNI_convert_seq}
+data_image_path: ${data_root}
+data_tabular_path: ${data_root}/combine_clip_addSeg.xlsx
+data_path_caption: data/textcaption_all.jsonl
+use_variables_name: USE_PRETRAINED_VARIABLES_NO_MRI
+process_age: TS
+eval_train_augment_rate: 0.0
+corruption_rate: 0.0
+eval_one_hot: false
+
+use_wandb: false
+wandb_project: <TRACKING_PROJECT>
+wandb_group: <TRACKING_GROUP>
+tracking_group: <TRACKING_GROUP>
+wandb_entity: <TRACKING_ENTITY>
+offline: false
+wandb_id:
+
+seq_len: 4
+num_cls: 3
+num_classes: 3
+cls_mlp_hidden_dim: 512
+num_metadata: 6
+num_tabTS: 7
+
+model: vit-b
+model_family: vit
+in_channels: 1
+input_size: 128
+drop_rate: 0.5
+embedding_dim: 768
+
+graph_in_dim: 512
+graph_latent_dim: 256
+graph_layers: 4
+graph_num_heads: 4
+graph_init_query_fn: learnable
+graph_embd_dropout: 0.0
+graph_edge_dropout: 0.3
+graph_cl_token: true
+
+lr: 3.0e-5
+weight_decay: 1.0e-4
+scheduler: anneal
+warmup_epochs: 10
+
+clip_text_fn: bioMedCLIP
+clip_input_fn: cls
+enable_text_encoder: true
+temperature: 0.07
+lambda_0: 0.5
+loss_dict: [loss_cls, loss_clip, loss_dpm]
+loss_cls_weight: 1.0
+loss_clip_weight: 2.0
+loss_dpm_weight: 1.0
+
+dpm_d_proto: 512
+dpm_memory_len: 64
+dpm_text_dim: 768
+dpm_w_swav: 1.0
+dpm_w_txt: 1.0
+dpm_m_ratio: 0.25
+dpm_w_gate_budget: 0.01
+dpm_w_gate_sharp: 0.01
+dpm_use_text_memory: true
+
+pmn_d_proto: ${dpm_d_proto}
+pmn_memory_len: ${dpm_memory_len}
+pmn_text_dim: ${dpm_text_dim}
+pmn_w_swav: ${dpm_w_swav}
+pmn_w_txt: ${dpm_w_txt}
+pmn_m_ratio: ${dpm_m_ratio}
+pmn_w_gate_budget: ${dpm_w_gate_budget}
+pmn_w_gate_sharp: ${dpm_w_gate_sharp}
+pmn_use_text_memory: ${dpm_use_text_memory}

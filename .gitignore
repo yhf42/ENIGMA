@@ -1,0 +1,19 @@
+# Checkpoints
+ckpt/*/
+
+# Data artifacts
+data/ADNI_convert_seq/
+data/test_r1234.jsonl
+data/train_r1234.jsonl
+data/textcaption_all.jsonl
+data/validation_r1234.jsonl
+
+# Python caches
+__pycache__/
+*__pycache__/
+
+# System files
+.DS_Store
+
+# Environment image
+envs/ENIGMA.sif

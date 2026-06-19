@@ -1,0 +1,15 @@
+{
+  "instruction":{
+    "R1": "- a summary of the patient’s current cognitive and neuroanatomical status at the current visit",
+    "R2": "- a description of recent changes leading into the current visit, highlighting acceleration, stabilization, or heterogeneity across cognitive domains and neuroanatomical systems",
+    "R3": "- a characterization of the longer-term trajectory across earlier visits, describing the overall pace and consistency of progression",
+    "R4": "- a forward-looking prognostic risk assessment for the next follow-up visit, identifying which domains or systems are most likely to drive future change while acknowledging uncertainty"
+  },
+
+"response": {
+  "R1": "current_status_summary",
+  "R2": "recent_longitudinal_change",
+  "R3": "long_term_longitudinal_change",
+  "R4": "risk_assessment_and_predicted_progression"
+}
+}

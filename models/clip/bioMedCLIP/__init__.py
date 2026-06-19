@@ -1,0 +1,1 @@
+"""BioMedCLIP text encoder wrappers."""

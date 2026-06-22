@@ -1,21 +1,21 @@
 # Interpretable Longitudinal Disease Forecasting with Graph-based Multimodal Encoding and Population-aware Language Generation
 <div>
     <a href='https://scholar.google.com.hk/citations?user=Ogn7ufgAAAAJ' target='_blank'>Yuheng Fan</a><sup>1,&dagger;</sup> &nbsp;
-    <a href='' target='_blank'>Hongyi Qin</a><sup>1,&dagger;</sup> &nbsp;
+    <a href='' target='_blank'>Hongyi Qin</a><sup>2,&dagger;</sup> &nbsp;
     <a href='https://scholar.google.com/citations?user=igrurhYAAAAJ' target='_blank'>Jianyang Xie</a><sup>1</sup> &nbsp;
-    <a href='' target='_blank'>Zhengju Chen</a><sup>2</sup> &nbsp; 
-    <a href='https://scholar.google.com/citations?user=InHF3ykAAAAJ' target='_blank'>Yimin Luo</a><sup>3</sup> &nbsp; 
-    <a href='https://www.liverpool.ac.uk/people/uazman-alam' target='_blank'>Uazman Alam</a><sup>4</sup> &nbsp; 
-    <a href='https://www.liverpool.ac.uk/people/gregory-lip' target='_blank'>Gregory Y.H. Lip</a><sup>4</sup> &nbsp;
+    <a href='' target='_blank'>Zhengju Chen</a><sup>3</sup> &nbsp; 
+    <a href='https://scholar.google.com/citations?user=InHF3ykAAAAJ' target='_blank'>Yimin Luo</a><sup>4</sup> &nbsp; 
+    <a href='https://www.liverpool.ac.uk/people/uazman-alam' target='_blank'>Uazman Alam</a><sup>2</sup> &nbsp; 
+    <a href='https://www.liverpool.ac.uk/people/gregory-lip' target='_blank'>Gregory Y.H. Lip</a><sup>2</sup> &nbsp;
     <a href='https://www.ece.ualberta.ca/~lcheng5/' target='_blank'>Li Cheng</a><sup>5</sup> &nbsp;
     <a href='https://pcwww.liv.ac.uk/~yzheng/' target='_blank'>Yalin Zheng</a><sup>1</sup> &nbsp;
     <a href='https://pcwww.liv.ac.uk/~hezhao/' target='_blank'>He Zhao</a><sup>1,*</sup> &nbsp;
 </div>
 <div>
-    <sup>1</sup> Eye and Vision Sciences Department, University of Liverpool, Liverpool, UK<br>
-    <sup>2</sup> Department of Radiology, Huaxi MR Research Center (HMRRC), West China Hospital of Sichuan University, Chengdu, China<br>
-    <sup>3</sup> Department of Radiology, Weill Cornell Medicine, New York City, US<br>
-    <sup>4</sup> Liverpool Centre for Cardiovascular Science, University of Liverpool, Liverpool, UK<br>
+    <sup>1</sup> Department of Eye and Vision Sciences, University of Liverpool, Liverpool, UK<br>
+    <sup>2</sup> Department of Cardiovascular and Metabolic Medicine, University of Liverpool, Liverpool, UK<br>
+    <sup>3</sup> Department of Radiology, Huaxi MR Research Center (HMRRC), West China Hospital of Sichuan University, Chengdu, China<br>
+    <sup>4</sup> Department of Radiology, Weill Cornell Medicine, New York City, US<br>
     <sup>5</sup> Department of Electrical and Computer Engineering, University of Alberta, Edmonton, Canada
 </div>
 <div>
